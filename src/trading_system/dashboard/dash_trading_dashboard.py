@@ -889,7 +889,7 @@ class DashTradingDashboard:
                 ]),
             ], id='settings-section', style={'display': 'none'}),
             
-            ]),  # End main-content
+            ], className='main-content'),  # End main-content
             
         ], style={})
     
