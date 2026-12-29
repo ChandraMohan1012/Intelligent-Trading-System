@@ -1,288 +1,45 @@
-# Intelligent Trading System
+![Intelligent-Trading-System — Python research dashboard for comparing market signals, sentiment and model predictions across markets.](docs/project-cover.svg)
 
-<div align="center">
+Compare market data, technical indicators and news sentiment in a Python dashboard. The project includes data connectors, feature engineering, model validation and a Dash interface for exploring trading signals.
 
-[![Tests](https://github.com/yourorg/intelligent-trading-system/workflows/Tests/badge.svg)](https://github.com/yourorg/intelligent-trading-system/actions?query=workflow%3ATests)
-[![Lint & Format](https://github.com/yourorg/intelligent-trading-system/workflows/Lint%20&%20Format/badge.svg)](https://github.com/yourorg/intelligent-trading-system/actions?query=workflow%3ALint)
-[![codecov](https://codecov.io/gh/yourorg/intelligent-trading-system/branch/main/graph/badge.svg)](https://codecov.io/gh/yourorg/intelligent-trading-system)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+## Explore the pipeline
 
-**Enterprise-Grade AI-Powered Trading System with Multi-Broker Support, Advanced ML Prediction, and Real-Time Analytics**
+| Stage | What to inspect |
+| --- | --- |
+| [Market data](src/trading_system/data/) | Compare the free data manager with the Alpaca, Angel One, Finnhub and Twelve Data connectors. |
+| [Features and validation](src/trading_system/models/) | Trace how the system prepares inputs and evaluates models. |
+| [Sentiment](src/trading_system/sentiment/) | See how the sentiment analyzer processes news. |
+| [Dashboard](src/trading_system/dashboard/dash_trading_dashboard.py) | Follow the charts and callbacks in the Dash application. |
 
-[Features](#features) • [Quick Start](#quick-start) • [Documentation](#documentation) • [Architecture](#architecture) • [Contributing](#contributing)
+## Run locally
 
-</div>
+Use Python 3.11 and Git. These commands assume a Bash shell.
 
----
-
-## ✨ Features
-
-### 🤖 Artificial Intelligence & Machine Learning
-- **Multi-Model Ensemble**: XGBoost (91.6% accuracy), LightGBM (91.0%), CatBoost
-- **Deep Learning**: LSTM networks for sequence prediction with PyTorch/TensorFlow
-- **78+ Technical Indicators**: TA-Lib integration for feature engineering
-- **Sentiment Analysis**: Real-time news sentiment from NewsAPI with NLP
-- **Hyperparameter Optimization**: Optuna-based model tuning
-
-### � Real-Time Data & Analytics
-- **Multi-Asset Support**: Stocks, Crypto, Forex, Commodities
-- **Multi-Broker Integration**:
-  - 🇺🇸 Alpaca (US: NASDAQ, NYSE)
-  - 🇮🇳 Angel One (India: NSE, BSE)
-  - 🌍 Twelve Data (Global markets)
-  - 📰 Finnhub (News & fundamentals)
-- **Advanced Analytics**: Performance tracking, P&L analysis, behavioral patterns
-- **Real-Time WebSockets**: Live market data streaming
-
-### 🎯 Risk Management
-- **5-Layer Risk Protection**:
-  - Position sizing based on portfolio risk
-  - Stop-loss and take-profit automation
-  - Drawdown limits and exposure controls
-  - Circuit breakers and trading halts
-  - Real-time position monitoring
-
-### 📱 User Interfaces
-- **5 Dashboard Variants**: Streamlit, Plotly, Dash
-- **Real-Time Visualization**: Interactive charts and metrics
-- **API Gateway**: FastAPI REST endpoints
-
-### 🔔 Multi-Channel Notifications
-- Email, SMS, Telegram, Discord, Slack
-
----
-
-## 🚀 Quick Start
-
-```bash
-# 1. Clone and setup
-git clone https://github.com/yourorg/intelligent-trading-system.git
-cd intelligent-trading-system
-
-# 2. Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-make install-dev
-
-# 4. Configure
+~~~bash
+git clone https://github.com/ChandraMohan1012/Intelligent-Trading-System.git
+cd Intelligent-Trading-System
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
 cp .env.example .env
+~~~
 
-# 5. Run tests
-make test-cov
+On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. Review [the environment template](.env.example) and configure only the providers you plan to use. Keep keys local and use paper trading credentials for evaluation.
 
-# 6. Start dashboard
-streamlit run src/trading_system/dashboard/streamlit_app.py
-```
+~~~bash
+python launch_dash_dashboard.py
+~~~
 
----
+Open http://localhost:8050. If a panel has no data, check the provider configuration and launcher output.
 
-## 📖 Documentation
+## Development
 
-| Document | Description |
-|----------|-------------|
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design and data flow |
-| [API.md](docs/API.md) | REST API and WebSocket endpoints |
-| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup and contributing guidelines |
-| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production deployment guide |
-| [TECH_STACK.md](docs/TECH_STACK.md) | Technology choices and rationale |
+Run `python -m pytest tests/` from the repository root. See [CI](.github/workflows/tests.yml), the [technical guide](docs/DOCUMENTATION.md), [technology choices](docs/TECH_STACK.md) and [contribution guidelines](CONTRIBUTING.md).
 
----
+## Research
 
-## 🏗️ Architecture
+[IEEE IATMSI 2026 paper](https://doi.org/10.1109/IATMSI68868.2026.11465675) on cross-market signals using XGBoost and LightGBM ensembles.
 
-```
-┌─────────────────────────────────────────┐
-│       FRONTEND LAYER                    │
-│   Streamlit | Plotly | Dash Dashboards │
-└────────────┬────────────────────────────┘
-             │
-┌────────────▼────────────────────────────┐
-│         API LAYER                       │
-│    FastAPI + Uvicorn | WebSocket       │
-└────────────┬────────────────────────────┘
-             │
-┌────────────▼────────────────────────────┐
-│    BUSINESS LOGIC LAYER                 │
-│  ML | Risk Management | Execution       │
-│  Analytics | Sentiment | Feature Eng    │
-└────────────┬────────────────────────────┘
-             │
-┌────────────▼────────────────────────────┐
-│    DATA CONNECTORS                      │
-│  Alpaca | Angel One | Twelve Data       │
-└────────────┬────────────────────────────┘
-             │
-┌────────────▼────────────────────────────┐
-│   DATA PERSISTENCE                      │
-│  PostgreSQL | Redis | Local Cache       │
-└─────────────────────────────────────────┘
-```
+This project is for research and education. Model outputs are not financial advice. Review the [risk management code](src/trading_system/execution/) before connecting any trading account.
 
----
-
-## � Project Structure
-
-```
-intelligent-trading-system/
-├── src/trading_system/          # Main source code
-│   ├── analytics/               # Performance tracking
-│   ├── core/                    # Orchestration
-│   ├── data/                    # Multi-broker connectors
-│   ├── dashboard/               # UI dashboards
-│   ├── execution/               # Order execution & risk
-│   ├── models/                  # ML models
-│   ├── notifications/           # Alert system
-│   ├── sentiment/               # Sentiment analysis
-│   └── utils/                   # Utilities
-│
-├── tests/                       # Test suite (100% coverage)
-│   ├── unit/                    # Unit tests
-│   └── integration/             # Integration tests
-│
-├── docs/                        # Documentation
-├── config/                      # Configuration files
-├── infrastructure/              # Docker & deployment
-├── scripts/                     # Utility scripts
-├── .github/                     # GitHub CI/CD
-├── pyproject.toml              # Project metadata
-├── Makefile                     # Development tasks
-└── README.md                    # This file
-```
-
----
-
-## 🔧 Development Commands
-
-```bash
-# Format code
-make format
-
-# Run linters
-make lint
-
-# Run tests with coverage
-make test-cov
-
-# Type checking
-make mypy
-
-# Build package
-make build
-```
-
-See [DEVELOPMENT.md](docs/DEVELOPMENT.md) for complete setup guide.
-
----
-
-## 🐳 Docker Deployment
-
-```bash
-# Build and start
-make docker-build
-make docker-up
-
-# Access at http://localhost:8501
-```
-
----
-
-## 📈 Performance
-
-| Metric | Value |
-|--------|-------|
-| ML Accuracy | 91.6% |
-| Inference Speed | <100ms |
-| System Uptime | 99.9% |
-| Test Coverage | 100% |
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-**Quick Steps:**
-1. Fork repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Run tests: `make test-cov`
-4. Commit: `git commit -m "feat: Add feature"`
-5. Push: `git push origin feature/amazing-feature`
-6. Open Pull Request
-
----
-
-## 📝 License
-
-Licensed under MIT - see [LICENSE](LICENSE) file.
-
----
-
-## 📞 Support
-
-- 📖 Documentation: [docs/](docs/)
-- 💬 Discussions: [GitHub Discussions](https://github.com/yourorg/intelligent-trading-system/discussions)
-- 🐛 Issues: [GitHub Issues](https://github.com/yourorg/intelligent-trading-system/issues)
-
----
-
-<div align="center">
-
-Made with ❤️ by the Trading System Team
-
-</div>
-- Multi-broker integration
-- ML prediction (91.6%)
-- Sentiment analysis
-- Risk management
-- Real-time dashboards
-- Multi-channel notifications
-
-**In Progress 🚧**
-- Options trading strategies
-- Advanced portfolio optimization
-
-**Planned 📋**
-- Reinforcement learning
-- High-frequency trading
-- Mobile app
-- Cloud deployment
-
----
-
-## 📄 License
-
-For educational and research purposes. Use in production at your own risk.
-
----
-
-## 🎉 Get Started
-
-```bash
-# Clone repository
-git clone <your-repo-url>
-cd intelligent-trading-system
-
-# Install and configure
-pip install -r requirements.txt
-cp .env.example .env
-# Edit .env with your API keys
-
-# Start trading!
-python scripts/start_ai_trading.py
-```
-
-**📚 Read the complete documentation:** [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md)
-
----
-
-**⭐ If you find this project useful, please give it a star!**
-
-**Built with ❤️ for the algorithmic trading community**
-
----
-
-**Last Updated:** November 2025 | **Version:** 2.0 | **Status:** ✅ Production Ready
+[MIT License](LICENSE)
