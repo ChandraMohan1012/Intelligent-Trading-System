@@ -2,7 +2,7 @@
 
 Compare market data, technical indicators and news sentiment in a Python dashboard. The project includes data connectors, feature engineering, model validation and a Dash interface for exploring trading signals.
 
-## Explore the pipeline
+# Intelligent Trading System\n\n[Portfolio case study](https://chandramohanr.pages.dev/projects/auto-trading/)\n\n## Explore the pipeline
 
 | Stage | What to inspect |
 | --- | --- |
@@ -31,6 +31,14 @@ python launch_dash_dashboard.py
 ~~~
 
 Open http://localhost:8050. If a panel has no data, check the provider configuration and launcher output.
+
+## Check a dashboard run
+
+1. Select a market with available data and check the latest timestamp.
+2. Compare the price history and signal over the same date range. Record missing data and the provider used.
+3. Check the validation period before comparing models. Keep training data separate from the evaluation window.
+
+The root-level launcher is specific to this checkout. Use the paths here even if you also work with the separate Auto-Trading repository.
 
 ## Development
 
